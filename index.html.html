@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Esquema Fenicio: Inteligencia Macroeconómica</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@400;600;700&display=swap');
+
+        :root {
+            --fenician-blue: #07101e;
+            --fenician-gold: #C5A059;
+            --fenician-light: #f7f4ea;
+            --fenician-red: #8a1c1c;
+            --fenician-accent: #152b4d;
+            --success: #1e7145;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--fenician-blue);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            background-image: radial-gradient(circle at top right, var(--fenician-accent) 0%, var(--fenician-blue) 100%);
+        }
+
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: var(--fenician-light);
+            border: 3px solid var(--fenician-gold);
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            position: relative;
+            border-radius: 4px;
+        }
+
+        h1, h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--fenician-blue);
+            text-align: center;
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 2.6em;
+            border-bottom: 2px solid var(--fenician-gold);
+            padding-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        p { font-size: 1.1em; line-height: 1.6; }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            background: var(--fenician-blue);
+            color: var(--fenician-gold);
+            padding: 15px 25px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            border: 1px solid var(--fenician-gold);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .input-group { margin: 30px 0; text-align: center; }
+        .input-group input {
+            width: 80%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-family: 'Montserrat', sans-serif;
+            border: 2px solid var(--fenician-blue);
+            border-radius: 4px;
+            outline: none;
+            text-align: center;
+            font-weight: 600;
+        }
+        .input-group input:focus { border-color: var(--fenician-gold); }
+
+        .korda-quote {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25em;
+            font-style: italic;
+            margin-bottom: 25px;
+            background: #fff;
+            border-left: 6px solid var(--fenician-gold);
+            padding: 25px;
+            color: var(--fenician-blue);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .korda-quote strong {
+            color: var(--fenician-red);
+            font-style: normal;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .option-btn {
+            background: #fff;
+            color: var(--fenician-blue);
+            border: 1px solid #ccc;
+            padding: 18px;
+            font-size: 1.05em;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 4px;
+            transition: all 0.2s;
+            line-height: 1.5;
+            border-left: 5px solid transparent;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-left: 5px solid var(--fenician-gold);
+            background: #fdfbf7;
+            transform: translateX(4px);
+        }
+
+        .feedback {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 4px;
+            display: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .btn-action {
+            width: 100%;
+            background: var(--fenician-blue);
+            color: var(--fenician-gold);
+            border: 1px solid var(--fenician-gold);
+            padding: 18px;
+            font-size: 1.2em;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 30px;
+            border-radius: 4px;
+            transition: background 0.3s;
+            letter-spacing: 1px;
+        }
+        .btn-action:hover { background: var(--fenician-accent); }
+
+        /* Pantallas */
+        #quiz-screen, #crisis-screen, #end-screen { display: none; }
+        
+        /* Crisis */
+        .crisis-hud { background: var(--fenician-red) !important; color: white !important; border-color: #ff4c4c !important; }
+        .crisis-quote { border-left-color: var(--fenician-red); background: #fff5f5; }
+        
+        /* Certificado */
+        #certificado {
+            background: #fff;
+            color: var(--fenician-blue);
+            padding: 40px;
+            border: 2px solid var(--fenician-gold);
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+        }
+        #certificado::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--fenician-gold);
+            pointer-events: none;
+        }
+        .cert-name { font-size: 2.2em; font-family: 'Cinzel', serif; color: var(--fenician-red); margin: 20px 0; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 5px;}
+        .cert-eval { font-style: italic; color: #555; margin-top: 20px; font-size: 1.1em; padding: 20px; background: #f9f9f9; border-left: 4px solid var(--fenician-blue); }
+
+        .btn-pdf { background: var(--fenician-gold); color: var(--fenician-blue); border: none; font-family: 'Cinzel', serif; }
+        .btn-pdf:hover { background: #b5952f; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="start-screen">
+        <h1>El Esquema Fenicio</h1>
+        <h2 style="color: var(--fenician-gold); font-size: 1.2em; margin-bottom: 30px;">División de Inteligencia Macroeconómica</h2>
+        
+        <p><strong>Posición:</strong> Secretario Ejecutivo y Analista en Jefe.</p>
+        <p><strong>Situación:</strong> Trabajas para el Señor Korda, un genio corporativo implacable. Korda está intentando manipular los indicadores macroeconómicos (PIB, Inflación, Deflactor) de nuestra zona de control para engañar a los inversores internacionales, evadir impuestos y destruir la competencia.</p>
+        <p><strong>Misión:</strong> Korda te presentará sus cálculos financieros y sus planes de manipulación estadística. Tu trabajo es ejecutar los cálculos reales y confirmarle si su matemática funciona o si provocará una auditoría federal.
+            <ul>
+                <li>Enfrentarás <strong>10 expedientes numéricos</strong>. </li>
+                <li>La Integridad Corporativa inicia en <strong>100%</strong>. Cada error analítico restará <strong>10%</strong> de capitalización.</li>
+                <li>Al final enfrentarás el <strong>Dilema del FMI</strong>, un escenario crítico que define la supervivencia de la república corporativa.</li>
+            </ul>
+        </p>
+        
+        <div class="input-group">
+            <input type="text" id="student-name" placeholder="Ingrese su nombre para el registro de auditoría..." required>
+        </div>
+
+        <button type="button" class="btn-action" onclick="iniciarSimulador()">Acceder al Despacho de Korda ➔</button>
+    </div>
+
+    <div id="quiz-screen">
+        <div class="hud">
+            <span id="q-counter">Expediente: 1/10</span>
+            <span id="compliance-bar">Integridad Corporativa: 100%</span>
+        </div>
+        
+        <div id="question-container">
+            <div class="korda-quote" id="q-text">Cargando inteligencia financiera...</div>
+            <div class="options" id="options-box"></div>
+        </div>
+
+        <div id="feedback-box" class="feedback"></div>
+        <button type="button" class="btn-action" id="btn-next" style="display:none;" onclick="siguientePregunta()">Ejecutar Siguiente Análisis ➔</button>
+    </div>
+
+    <div id="crisis-screen">
+        <div class="hud crisis-hud">
+            <span>⚠️ EL ULTIMÁTUM DEL FMI (NO AFECTA PUNTAJE)</span>
+            <span>DECISIÓN DE SUPERVIVENCIA</span>
+        </div>
+        
+        <div id="crisis-container">
+            <div class="korda-quote crisis-quote" id="crisis-text">
+                <strong>[El Señor Korda, inmutable y frío]:</strong><br>
+                "El PIB de nuestra república bananera es de 2 millones de dólares con 1,000 habitantes (Per cápita: $2,000). El FMI exige un per cápita de $4,000 para soltar el rescate. Mi solución: deportar forzosamente a los 500 ciudadanos más pobres en trenes de carga para duplicar el indicador estadístico sin tener que producir un solo dólar. ¿Ejecutamos la orden?"
+            </div>
+            <div class="options" id="crisis-options-box"></div>
+        </div>
+
+        <div id="crisis-feedback-box" class="feedback"></div>
+        <button type="button" class="btn-action" id="btn-finish" style="display:none;" onclick="mostrarPantallaFinal()">Solicitar Veredicto del Directorio ➔</button>
+    </div>
+
+    <div id="end-screen">
+        <h1>Evaluación del Directorio</h1>
+        
+        <div id="certificado">
+            <h2>ACTA CORPORATIVA FENICIA</h2>
+            <p style="margin-top: 5px; font-style: italic;">División de Inteligencia Macroeconómica</p>
+            <p style="margin-top: 30px;">Se hace constar que el analista:</p>
+            <h3 class="cert-name" id="cert-name">Nombre</h3>
+            
+            <div class="cert-details">
+                <h3 id="cert-score" style="color: var(--fenician-blue);">Retención de Capitalización: 0%</h3>
+                <h3 id="cert-crisis" style="color: var(--fenician-red);">Destino del Imperio: N/A</h3>
+                
+                <p class="cert-eval" id="cynical-eval">Evaluación Cínica...</p>
+            </div>
+        </div>
+
+        <button type="button" class="btn-action btn-pdf" style="margin-top: 20px;" onclick="descargarPDF()">📥 Imprimir Acta Oficial (PDF)</button>
+        <button type="button" class="btn-action" style="margin-top: 10px; background: #333;" onclick="location.reload()">Reiniciar Simulación</button>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+    // BASE DE DATOS DE 10 PREGUNTAS (Nuevas cantidades, nuevo orden, estructura Korda rigurosa)
+    var dbEconomia = [
+        {
+            q: "<strong>[Korda]:</strong> 'Para inflar nuestro PIB regional ante los inversores, calculé la producción por el <strong>Método Tradicional</strong>: 5,000 barriles de petróleo a $80, 10,000 microchips a $50 y 2 turbinas de $500,000 cada una. Esto nos da un PIB de 2 millones cerrados, ¿cierto?'",
+            opts: [
+                { text: "Señor Korda, es verdad que el cálculo da 2 millones exactos y podemos presentarlo sin levantar sospechas ante la auditoría.", correct: false },
+                { text: "Señor Korda, es falso, el cálculo exacto del PIB por el método de producción nos da $1,900,000 dólares, y alterar esa cifra lo expondrá a fraude federal.", correct: true },
+                { text: "Señor Korda, es cierto, pero debe recordar que los microchips no se contabilizan en la fórmula de producción del PIB.", correct: false },
+                { text: "Señor Korda, es incorrecto, al sumar esas cantidades el PIB resultante se dispara a los 3 millones de dólares.", correct: false }
+            ],
+            feedback: " El método de producción es Q x P. (5000 * $80 = 400k) + (10000 * $50 = 500k) + (2 * 500k = 1M). Total = $1,900,000."
+        },
+        {
+            q: "<strong>[Korda]:</strong> 'Usaremos el <strong>Método de la Renta</strong> para el reporte fiscal: Salarios ($500k), Intereses ($150k), Rentas ($100k) y mis Utilidades ($250k). Pero quiero excluir mis utilidades del cálculo para declarar un PIB menor de $750,000 y evadir impuestos.'",
+            opts: [
+                { text: "Señor Korda, es verdad, las utilidades corporativas son privadas y no deben sumarse al Producto Interno Bruto del Estado.", correct: false },
+                { text: "Señor Korda, es falso que pueda omitirlas; el método de la renta exige sumar absolutamente todas las remuneraciones, arrojando un PIB real de $1,000,000 de dólares.", correct: true },
+                { text: "Señor Korda, es cierto, excluir sus utilidades es una táctica financiera completamente avalada por el Fondo Monetario Internacional.", correct: false },
+                { text: "Señor Korda, es incorrecto, el cálculo con o sin sus utilidades nos da un PIB superior a los $1,200,000 dólares.", correct: false }
+            ],
+            feedback: "El Método de la Renta suma TODAS las remuneraciones de los factores productivos: 500k + 150k + 100k + 250k = $1,000,000."
+        },
+        {
+            q: "<strong>[Korda]:</strong> 'El gobierno nos pide el PIB por el <strong>Método del Gasto</strong>. Consumo: $400k. Inversión: $200k. Gasto Público: $300k. Exportamos $150k e importamos $250k. Voy a sumar absolutamente todo para reportar un PIB inflado de 1.3 millones.'",
+            opts: [
+                { text: "Señor Korda, es verdad que esa es la fórmula estándar, sumar todos los flujos de dinero que cruzan por nuestra economía local.", correct: false },
+                { text: "Señor Korda, es falso, la fórmula del gasto dicta que las importaciones deben restarse de la ecuación, por lo que el PIB real de nuestra zona es de $800,000 dólares.", correct: true },
+                { text: "Señor Korda, es cierto, pero debe recordar que las exportaciones se multiplican por dos debido al tipo de cambio.", correct: false },
+                { text: "Señor Korda, es incorrecto, la fórmula correcta excluye el Gasto Público, arrojando un PIB de 1 millón.", correct: false }
+            ],
+            feedback: "Fórmula del Gasto = C + I + G + X - M. (400k + 200k + 300k + 150k) - 250k = $800,000. Las importaciones siempre se restan."
+        },
+        {
+            q: "<strong>[Korda]:</strong> 'En nuestra cadena de litio, la mina extrae mineral por $100k. La refinería lo procesa y vende en $250k. La planta ensambladora lo vende al público en $500k. Para el reporte de <strong>Valor Agregado</strong> industrial (omitiendo minería primaria), diré que aportamos $750k sumando las dos últimas ventas.'",
+            opts: [
+                { text: "Señor Korda, es verdad, sumar las facturas de venta de ambas fases industriales refleja nuestro impacto total de $750k.", correct: false },
+                { text: "Señor Korda, es cierto, siempre y cuando paguemos el impuesto correspondiente sobre esos 750 mil dólares brutos.", correct: false },
+                { text: "Señor Korda, es falso, para evitar la doble contabilidad solo debe sumar el valor añadido en cada fase ($150k en refinación y $250k en ensamblaje), lo que resulta en un aporte real de $400,000.", correct: true },
+                { text: "Señor Korda, es incorrecto, el valor agregado exige restar los impuestos, dejando nuestra aportación en $300,000.", correct: false }
+            ],
+            feedback: "Valor agregado (excluyendo extracción inicial): Refinación (250k - 100k = 150k) + Ensamblaje (500k - 250k = 250k). Total = 400k."
+        },
+        {
+            q: "<strong>[Korda]:</strong> 'Nuestros analistas reportan un PIB Nominal de $1,200,000 y un PIB Real (a precios base) de $800,000. Quiero que publiques en el boletín que el <strong>Deflactor del PIB</strong> es de 0.66 para ocultar la espantosa inflación.'",
+            opts: [
+                { text: "Señor Korda, es verdad, al dividir el PIB Real entre el Nominal obtenemos 0.66, lo cual tranquilizará a los mercados.", correct: false },
+                { text: "Señor Korda, es falso; la fórmula matemática del Deflactor (Nominal dividido por Real) arroja un índice de 1.50, lo que nos expone a un nivel de precios elevado.", correct: true },
+                { text: "Señor Korda, es cierto, pero el Banco Central siempre multiplica ese resultado por 10 para asustar a la población.", correct: false },
+                { text: "Señor Korda, es incorrecto, el Deflactor se calcula restando ambas cantidades, dando un índice de 400.", correct: false }
+            ],
+            feedback: "Deflactor del PIB = (PIB Nominal / PIB Real). 1,200,000 / 800,000 = 1.50."
+        },
+        {
+            q: "<strong>[Korda]:</strong> 'El Banco Central fijó nuestro año histórico en Base 1. Nuestro <strong>Deflactor</strong> actualizado es de 1.35. Les diré a los accionistas extranjeros que nuestra <strong>Tasa de Inflación</strong> acumulada es de apenas el 1.35%.'",
+            opts: [
+                { text: "Señor Korda, es falso, la matemática dictamina que la variación desde la base 1 representa en realidad una inflación acumulada del 35%.", correct: true },
+                { text: "Señor Korda, es verdad, el Deflactor se lee como porcentaje directo en la contabilidad internacional.", correct: false },
+                { text: "Señor Korda, es cierto, el 1.35% es la cifra correcta que debemos usar en todos los contratos corporativos.", correct: false },
+                { text: "Señor Korda, es incorrecto, con un Deflactor de 1.35 la economía ha entrado técnicamente en deflación severa.", correct: false }
+            ],
+            feedback: "En Base 1, la fórmula de inflación es ((1.35 - 1) / 1) = 0.35. Es decir, los precios subieron un 35%."
+        },
+        {
+            q: "<strong>[Korda]:</strong> 'Nuestra canasta de insumos industriales costaba $1,000 en el año base. Hoy nos cuesta $1,400 comprársela a los proveedores. Ordenaré que se registre el <strong>Índice de Precios al Consumidor (IPC)</strong> en Base 1 como 0.40 para manipular los costos.'",
+            opts: [
+                { text: "Señor Korda, es verdad que 0.40 es la diferencia correcta para reportar en el balance de suministros.", correct: false },
+                { text: "Señor Korda, es falso, el índice se obtiene dividiendo el costo actual entre el costo base, lo que nos da un IPC real e inocultable de 1.40.", correct: true },
+                { text: "Señor Korda, es cierto, reportar 0.40 es la táctica avalada por las normas contables para mitigar el impacto visual.", correct: false },
+                { text: "Señor Korda, es incorrecto, el IPC se calcula multiplicando ambos precios, lo que nos da un índice de 1.4 millones.", correct: false }
+            ],
+            feedback: "IPC = Costo Actual / Costo Base = 1400 / 1000 = 1.40."
+        },
+        {
+            q: "<strong>[Korda]:</strong> 'La canasta de insumos cuesta hoy $1,400. Mis algoritmos predicen una inflación del 12% para el próximo año. He <strong>presupuestado un costo</strong> de $1,500 exactos para cubrir ese aumento, el cual será más que suficiente.'",
+            opts: [
+                { text: "Señor Korda, es verdad, 100 dólares extra cubrirán holgadamente cualquier fluctuación del 12%.", correct: false },
+                { text: "Señor Korda, es falso, aplicando el aumento porcentual compuesto del 12%, el costo proyectado será exactamente de $1,568 dólares y nos quedaremos cortos.", correct: true },
+                { text: "Señor Korda, es cierto, la inflación del 12% solo afectará el primer trimestre, por lo que $1,500 será suficiente.", correct: false },
+                { text: "Señor Korda, es incorrecto, el presupuesto debe ser de $1,412 dólares si calculamos el 12% neto.", correct: false }
+            ],
+            feedback: "Proyección: 1400 * 1.12 = 1,568. Un presupuesto de 1,500 dejará a Korda con un déficit operativo de 68 dólares por canasta."
+        },
+        {
+            q: "<strong>[Korda]:</strong> 'La inflación general de nuestra región bananera alcanzó un brutal 20%. Sin embargo, nuestras turbinas importadas subieron de $5,000 a $5,500 dólares (un 10% nominal). ¡Maldita sea, la maquinaria se está encareciendo y destruirá mis ganancias!'",
+            opts: [
+                { text: "Señor Korda, es verdad que cualquier aumento de precios destruye las ganancias del imperio.", correct: false },
+                { text: "Señor Korda, es cierto, el aumento de 500 dólares en la turbina es catastrófico financieramente.", correct: false },
+                { text: "Señor Korda, es falso que esto nos arruine; dado que el aumento nominal del 10% es inferior a la inflación general del 20%, en términos de poder adquisitivo real, la turbina de hecho se abarató.", correct: true },
+                { text: "Señor Korda, es incorrecto, las turbinas aumentaron un 50% según la fórmula del deflactor industrial.", correct: false }
+            ],
+            feedback: "Si un bien sube de precio (10%) pero a un ritmo menor que la inflación general (20%), su 'Precio Real' en relación a los demás bienes ha disminuido."
+        },
+        {
+            q: "<strong>[Korda]:</strong> 'El PIB de nuestra filial es de 50 millones de dólares y tenemos 25,000 empleados esclavizados viviendo en el complejo. He calculado mentalmente que nuestro <strong>PIB per cápita</strong> es de gloriosos $5,000 dólares. ¡Lo publicaremos en la portada de Forbes!'",
+            opts: [
+                { text: "Señor Korda, es falso, si aplicamos la fórmula y dividimos el PIB total entre la población exacta, el PIB per cápita real es de $2,000 dólares, y Forbes lo descubrirá.", correct: true },
+                { text: "Señor Korda, es verdad que el cálculo de $5,000 dólares es preciso y nos dará una publicidad inigualable.", correct: false },
+                { text: "Señor Korda, es cierto, pero debemos recordar que Forbes exige restar los salarios antes de publicar la cifra.", correct: false },
+                { text: "Señor Korda, es incorrecto, el PIB per cápita se calcula multiplicando ambos factores, dando trillones de dólares.", correct: false }
+            ],
+            feedback: "PIB per cápita = PIB Total / Población. 50,000,000 / 25,000 = 2,000. Korda falló su matemática publicitaria."
+        }
+    ];
+
+    // CRISIS FINAL (Decisión macroeconómica sociópata)
+    var crisisDilemma = {
+        opts: [
+            { text: "Señor Korda, es verdad, matemáticamente es la forma más rápida y barata de alcanzar los $4,000 per cápita exigidos por el FMI.", correct: false },
+            { text: "Señor Korda, es un suicidio. Alterar artificialmente la demografía violando derechos humanos nos pondrá en la lista negra internacional y el FMI cancelará los fondos. Debemos generar crecimiento productivo real.", correct: true },
+            { text: "Señor Korda, es cierto, pero sugiero mejor ocultar a esos 500 habitantes en las minas subterráneas para no gastar dinero en trenes.", correct: false },
+            { text: "Señor Korda, es falso, deportar a la mitad de la población triplicará el PIB per cápita, no lo duplicará como usted dice.", correct: false }
+        ],
+        feedback: "La ética en la inteligencia económica dicta que manipular denominadores (población) mediante la fuerza bruta para inflar indicadores (PIB per cápita) es económicamente estéril y atrae sanciones corporativas letales."
+    };
+
+    var currentQuestions = [];
+    var currentQIndex = 0;
+    var scoreValue = 100;
+    var penalization = 10; // 10 preguntas, 10% por error
+    var nombreAsesor = "";
+    var imperioSalvado = false;
+
+    function mezclarArray(array) {
+        var copia = array.slice();
+        for (var i = copia.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var temp = copia[i];
+            copia[i] = copia[j];
+            copia[j] = temp;
+        }
+        return copia;
+    }
+
+    function iniciarSimulador() {
+        var inputNombre = document.getElementById('student-name');
+        if (inputNombre.value.trim() === "") {
+            alert("⚠️ El Directorio exige su firma para otorgarle autorización (Ingrese nombre).");
+            inputNombre.focus();
+            return;
+        }
+        
+        nombreAsesor = inputNombre.value.trim();
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'block';
+        
+        currentQuestions = mezclarArray(dbEconomia);
+        cargarPregunta();
+    }
+
+    function cargarPregunta() {
+        document.getElementById('feedback-box').style.display = 'none';
+        document.getElementById('btn-next').style.display = 'none';
+        
+        var qData = currentQuestions[currentQIndex];
+        document.getElementById('q-counter').innerText = "Expediente: " + (currentQIndex + 1) + "/" + currentQuestions.length;
+        document.getElementById('q-text').innerHTML = qData.q;
+
+        var optionsBox = document.getElementById('options-box');
+        optionsBox.innerHTML = '';
+
+        var opcionesMezcladas = mezclarArray(qData.opts);
+
+        opcionesMezcladas.forEach(function(opt) {
+            var btn = document.createElement('button');
+            btn.type = 'button'; 
+            btn.className = 'option-btn';
+            btn.innerHTML = opt.text;
+            btn.onclick = function() {
+                verificarRespuesta(opt.correct, btn, opcionesMezcladas, false);
+            };
+            optionsBox.appendChild(btn);
+        });
+    }
+
+    function verificarRespuesta(esCorrecta, botonSeleccionado, todasOpciones, isCrisis) {
+        var selector = isCrisis ? '#crisis-options-box .option-btn' : '#options-box .option-btn';
+        var botones = document.querySelectorAll(selector);
+        
+        botones.forEach(function(b) { b.style.pointerEvents = 'none'; });
+
+        var feedbackBox = document.getElementById(isCrisis ? 'crisis-feedback-box' : 'feedback-box');
+        feedbackBox.style.display = 'block';
+        
+        var feedbackText = isCrisis ? crisisDilemma.feedback : currentQuestions[currentQIndex].feedback;
+
+        if (esCorrecta) {
+            if(isCrisis) imperioSalvado = true;
+            botonSeleccionado.style.background = '#e6f4ea';
+            botonSeleccionado.style.borderLeftColor = 'var(--success)';
+            feedbackBox.style.background = '#e6f4ea';
+            feedbackBox.style.color = 'var(--success)';
+            feedbackBox.innerHTML = "<strong>✅ Análisis Matemático Exacto:</strong> " + feedbackText;
+        } else {
+            if(isCrisis) imperioSalvado = false;
+            botonSeleccionado.style.background = '#fce8e6';
+            botonSeleccionado.style.borderLeftColor = 'var(--fenician-red)';
+            
+            if(!isCrisis) {
+                scoreValue -= penalization;
+                if(scoreValue < 0) scoreValue = 0;
+                actualizarUI();
+            }
+            
+            botones.forEach(function(b) {
+                var esCor = false;
+                for(var k=0; k < todasOpciones.length; k++) {
+                    if(todasOpciones[k].text === b.innerHTML && todasOpciones[k].correct) { esCor = true; break; }
+                }
+                if(esCor) {
+                    b.style.border = '2px dashed var(--success)';
+                    b.style.background = '#f0fdf4';
+                }
+            });
+
+            feedbackBox.style.background = '#fce8e6';
+            feedbackBox.style.color = 'var(--fenician-red)';
+            feedbackBox.innerHTML = "<strong>❌ Falla Analítica Severa:</strong> " + feedbackText;
+        }
+
+        if(isCrisis) {
+            document.getElementById('btn-finish').style.display = 'block';
+        } else {
+            document.getElementById('btn-next').style.display = 'block';
+        }
+    }
+
+    function actualizarUI() {
+        var bar = document.getElementById('compliance-bar');
+        bar.innerText = "Integridad Corporativa: " + scoreValue + "%";
+        if (scoreValue < 60) {
+            bar.style.color = '#ff4c4c';
+        }
+    }
+
+    function siguientePregunta() {
+        currentQIndex++;
+        if (currentQIndex < currentQuestions.length) {
+            cargarPregunta();
+        } else {
+            mostrarCrisis();
+        }
+    }
+
+    function mostrarCrisis() {
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('crisis-screen').style.display = 'block';
+
+        var optionsBox = document.getElementById('crisis-options-box');
+        optionsBox.innerHTML = '';
+
+        var opcionesMezcladas = mezclarArray(crisisDilemma.opts);
+
+        opcionesMezcladas.forEach(function(opt) {
+            var btn = document.createElement('button');
+            btn.type = 'button'; 
+            btn.className = 'option-btn';
+            btn.innerHTML = opt.text;
+            btn.onclick = function() {
+                verificarRespuesta(opt.correct, btn, opcionesMezcladas, true);
+            };
+            optionsBox.appendChild(btn);
+        });
+    }
+
+    function mostrarPantallaFinal() {
+        document.getElementById('crisis-screen').style.display = 'none';
+        document.getElementById('end-screen').style.display = 'block';
+        
+        document.getElementById('cert-name').innerText = nombreAsesor;
+        document.getElementById('cert-score').innerText = "Capitalización Retenida: " + scoreValue + "%";
+        
+        var evalText = "";
+        var certCrisis = document.getElementById('cert-crisis');
+        
+        if(imperioSalvado) {
+            certCrisis.innerText = "Destino: RESCATE APROBADO. IMPERIO A SALVO.";
+            certCrisis.style.color = "var(--success)";
+        } else {
+            certCrisis.innerText = "Destino: SANCIONADOS POR EL FMI. RUINA TOTAL.";
+            certCrisis.style.color = "var(--fenician-red)";
+        }
+        
+        if (scoreValue >= 80 && imperioSalvado) {
+            evalText = '"Su capacidad para desmantelar la ignorancia macroeconómica de Korda es impresionante. Ha mantenido la legalidad de nuestros números. Se le otorga un asiento en el Directorio."';
+        } else if (scoreValue >= 60 && imperioSalvado) {
+            evalText = '"Sobrevivimos... a duras penas. Su análisis financiero tiene graves lagunas, perdimos capital, pero al menos impidió que Korda cometiera crímenes de lesa humanidad. Mantendrá su puesto."';
+        } else if (scoreValue >= 60 && !imperioSalvado) {
+            evalText = '"Su matemática es decente, pero es un sociópata incontrolable. Ceder a las ideas de deportación masiva de Korda nos ha costado el rescate del FMI. Ha condenado la corporación."';
+        } else {
+            evalText = '"Usted es una desgracia absoluta. Su ignorancia en el cálculo del PIB e Inflación ha destruido nuestro imperio. Korda ha ordenado que la deuda federal recaiga íntegramente en su nombre."';
+        }
+        
+        document.getElementById('cynical-eval').innerText = evalText;
+    }
+
+    function descargarPDF() {
+        if (typeof html2pdf === 'undefined') {
+            alert("Módulo de encriptación PDF inicializando. Espere unos segundos e intente nuevamente.");
+            return;
+        }
+        var elemento = document.getElementById('certificado');
+        var opt = {
+            margin:       0.5,
+            filename:     'Auditoria_Macro_Fenicia_' + nombreAsesor.replace(/\s+/g, '_') + '.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'in', format: 'letter', orientation: 'landscape' }
+        };
+        html2pdf().set(opt).from(elemento).save();
+    }
+</script>
+
+</body>
+</html>
