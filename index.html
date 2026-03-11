@@ -8,183 +8,90 @@
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@400;600;700&display=swap');
 
         :root {
-            --fenician-blue: #07101e;
-            --fenician-gold: #C5A059;
-            --fenician-light: #f7f4ea;
-            --fenician-red: #8a1c1c;
-            --fenician-accent: #152b4d;
-            --success: #1e7145;
+            --fenician-blue: #07101e; --fenician-gold: #C5A059;
+            --fenician-light: #f7f4ea; --fenician-red: #8a1c1c;
+            --fenician-accent: #152b4d; --success: #1e7145;
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--fenician-blue);
-            color: #333;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
+            font-family: 'Montserrat', sans-serif; background-color: var(--fenician-blue);
+            color: #333; margin: 0; padding: 20px; display: flex; justify-content: center;
             background-image: radial-gradient(circle at top right, var(--fenician-accent) 0%, var(--fenician-blue) 100%);
         }
 
         .container {
-            max-width: 950px;
-            width: 100%;
-            background: var(--fenician-light);
-            border: 3px solid var(--fenician-gold);
-            padding: 40px;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
-            position: relative;
-            border-radius: 4px;
+            max-width: 950px; width: 100%; background: var(--fenician-light);
+            border: 3px solid var(--fenician-gold); padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8); border-radius: 4px; position: relative;
         }
 
-        h1, h2 {
-            font-family: 'Cinzel', serif;
-            color: var(--fenician-blue);
-            text-align: center;
-            margin-top: 0;
-        }
-
-        h1 {
-            font-size: 2.6em;
-            border-bottom: 2px solid var(--fenician-gold);
-            padding-bottom: 15px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
+        h1, h2 { font-family: 'Cinzel', serif; color: var(--fenician-blue); text-align: center; margin-top: 0; }
+        h1 { font-size: 2.6em; border-bottom: 2px solid var(--fenician-gold); padding-bottom: 15px; letter-spacing: 2px; text-transform: uppercase; }
         p { font-size: 1.1em; line-height: 1.6; }
 
         .hud {
-            display: flex;
-            justify-content: space-between;
-            background: var(--fenician-blue);
-            color: var(--fenician-gold);
-            padding: 15px 25px;
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            font-size: 1.2em;
-            margin-bottom: 25px;
-            border-radius: 4px;
-            border: 1px solid var(--fenician-gold);
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            display: flex; justify-content: space-between; background: var(--fenician-blue);
+            color: var(--fenician-gold); padding: 15px 25px; font-family: 'Cinzel', serif;
+            font-weight: 700; font-size: 1.2em; margin-bottom: 25px; border-radius: 4px;
+            border: 1px solid var(--fenician-gold); box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
         }
 
         .input-group { margin: 30px 0; text-align: center; }
         .input-group input {
-            width: 80%;
-            padding: 15px;
-            font-size: 1.2em;
-            font-family: 'Montserrat', sans-serif;
-            border: 2px solid var(--fenician-blue);
-            border-radius: 4px;
-            outline: none;
-            text-align: center;
-            font-weight: 600;
+            width: 80%; padding: 15px; font-size: 1.2em; font-family: 'Montserrat', sans-serif;
+            border: 2px solid var(--fenician-blue); border-radius: 4px; outline: none;
+            text-align: center; font-weight: 600;
         }
         .input-group input:focus { border-color: var(--fenician-gold); }
 
         .korda-quote {
-            font-family: 'Cinzel', serif;
-            font-size: 1.25em;
-            font-style: italic;
-            margin-bottom: 25px;
-            background: #fff;
-            border-left: 6px solid var(--fenician-gold);
-            padding: 25px;
-            color: var(--fenician-blue);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-family: 'Cinzel', serif; font-size: 1.20em; font-style: italic; margin-bottom: 25px;
+            background: #fff; border-left: 6px solid var(--fenician-gold); padding: 25px;
+            color: var(--fenician-blue); box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
         .korda-quote strong {
-            color: var(--fenician-red);
-            font-style: normal;
-            display: block;
-            margin-bottom: 10px;
-            font-size: 0.9em;
-            letter-spacing: 1px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
+            color: var(--fenician-red); font-style: normal; display: block; margin-bottom: 10px;
+            font-size: 0.9em; letter-spacing: 1px; font-family: 'Montserrat', sans-serif;
+            font-weight: 700; text-transform: uppercase;
         }
 
         .options { display: flex; flex-direction: column; gap: 12px; }
         .option-btn {
-            background: #fff;
-            color: var(--fenician-blue);
-            border: 1px solid #ccc;
-            padding: 18px;
-            font-size: 1.05em;
-            font-family: 'Montserrat', sans-serif;
-            cursor: pointer;
-            text-align: left;
-            border-radius: 4px;
-            transition: all 0.2s;
-            line-height: 1.5;
-            border-left: 5px solid transparent;
+            background: #fff; color: var(--fenician-blue); border: 1px solid #ccc;
+            padding: 16px; font-size: 1em; font-family: 'Montserrat', sans-serif;
+            cursor: pointer; text-align: left; border-radius: 4px; transition: all 0.2s;
+            line-height: 1.5; border-left: 5px solid transparent;
         }
-        .option-btn:hover:not(:disabled) {
-            border-left: 5px solid var(--fenician-gold);
-            background: #fdfbf7;
-            transform: translateX(4px);
-        }
+        .option-btn:hover:not(:disabled) { border-left: 5px solid var(--fenician-gold); background: #fdfbf7; transform: translateX(4px); }
 
         .feedback {
-            margin-top: 25px;
-            padding: 20px;
-            border-radius: 4px;
-            display: none;
-            font-weight: 600;
-            font-size: 1.1em;
-            line-height: 1.6;
+            margin-top: 25px; padding: 20px; border-radius: 4px; display: none;
+            font-weight: 600; font-size: 1.05em; line-height: 1.6;
         }
 
         .btn-action {
-            width: 100%;
-            background: var(--fenician-blue);
-            color: var(--fenician-gold);
-            border: 1px solid var(--fenician-gold);
-            padding: 18px;
-            font-size: 1.2em;
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 30px;
-            border-radius: 4px;
-            transition: background 0.3s;
-            letter-spacing: 1px;
+            width: 100%; background: var(--fenician-blue); color: var(--fenician-gold);
+            border: 1px solid var(--fenician-gold); padding: 18px; font-size: 1.2em;
+            font-family: 'Cinzel', serif; font-weight: 700; cursor: pointer;
+            margin-top: 30px; border-radius: 4px; transition: background 0.3s; letter-spacing: 1px;
         }
         .btn-action:hover { background: var(--fenician-accent); }
 
-        /* Pantallas */
         #quiz-screen, #crisis-screen, #end-screen { display: none; }
         
-        /* Crisis */
         .crisis-hud { background: var(--fenician-red) !important; color: white !important; border-color: #ff4c4c !important; }
         .crisis-quote { border-left-color: var(--fenician-red); background: #fff5f5; }
         
-        /* Certificado */
         #certificado {
-            background: #fff;
-            color: var(--fenician-blue);
-            padding: 40px;
-            border: 2px solid var(--fenician-gold);
-            text-align: center;
-            margin-top: 20px;
-            position: relative;
+            background: #fff; color: var(--fenician-blue); padding: 40px;
+            border: 2px solid var(--fenician-gold); text-align: center; margin-top: 20px; position: relative;
         }
         #certificado::after {
-            content: '';
-            position: absolute;
-            top: 10px; left: 10px; right: 10px; bottom: 10px;
-            border: 1px solid var(--fenician-gold);
-            pointer-events: none;
+            content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--fenician-gold); pointer-events: none;
         }
         .cert-name { font-size: 2.2em; font-family: 'Cinzel', serif; color: var(--fenician-red); margin: 20px 0; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 5px;}
         .cert-eval { font-style: italic; color: #555; margin-top: 20px; font-size: 1.1em; padding: 20px; background: #f9f9f9; border-left: 4px solid var(--fenician-blue); }
-
-        .btn-pdf { background: var(--fenician-gold); color: var(--fenician-blue); border: none; font-family: 'Cinzel', serif; }
-        .btn-pdf:hover { background: #b5952f; }
-
     </style>
 </head>
 <body>
@@ -195,17 +102,17 @@
         <h2 style="color: var(--fenician-gold); font-size: 1.2em; margin-bottom: 30px;">División de Inteligencia Macroeconómica</h2>
         
         <p><strong>Posición:</strong> Secretario Ejecutivo y Analista de Riesgos.</p>
-        <p><strong>Situación:</strong> Trabajas para el Señor Korda, un genio corporativo sin escrúpulos. Korda conoce perfectamente las fórmulas macroeconómicas, pero intentará manipular constantemente los indicadores (PIB, Inflación, IPC) de nuestra zona de control para engañar a inversores, evadir impuestos federales o justificar despidos masivos.</p>
-        <p><strong>Misión:</strong> Tu deber es frenar su megalomanía. Korda te presentará sus "cálculos creativos" afirmando que son matemáticamente correctos. Debes aplicar la fórmula real, corregirlo formalmente y evitar que su fraude desate una auditoría gubernamental.
+        <p><strong>Situación:</strong> Trabajas para el Señor Korda, un genio corporativo sin escrúpulos. Korda conoce la matemática macroeconómica, pero intentará manipular los indicadores (PIB, Inflación, IPC) para engañar a inversores, evadir impuestos o justificar recortes despiadados.</p>
+        <p><strong>Misión:</strong> Tu deber es frenar su megalomanía. Korda te presentará sus "cálculos" afirmando que son correctos. Debes aplicar la fórmula real, corregirlo formalmente y evitar que su fraude desate una auditoría federal.
             <ul>
-                <li>Enfrentarás <strong>20 expedientes de fraude contable y macroeconómico</strong>.</li>
+                <li>Enfrentarás <strong>20 expedientes numéricos corporativos</strong>.</li>
                 <li>La Integridad Corporativa inicia en <strong>100%</strong>. Cada error analítico restará <strong>5%</strong>.</li>
-                <li>Al final, deberás resolver el <strong>Dilema del FMI</strong>.</li>
+                <li>Al final, deberás resolver el <strong>Dilema del FMI</strong> y enviar tu reporte.</li>
             </ul>
         </p>
         
         <div class="input-group">
-            <input type="text" id="student-name" placeholder="Firma con tu nombre legal para el registro del Directorio..." required>
+            <input type="text" id="student-name" placeholder="Firma con tu nombre legal para el registro..." required>
         </div>
 
         <button type="button" class="btn-action" onclick="iniciarSimulador()">Acceder al Despacho de Korda ➔</button>
@@ -235,7 +142,7 @@
         <div id="crisis-container">
             <div class="korda-quote crisis-quote" id="crisis-text">
                 <strong>[El Señor Korda, inmutable y frío]:</strong><br>
-                "El PIB de nuestra república corporativa es de 2 millones de dólares con 1,000 habitantes (Per cápita: $2,000). El FMI nos exige un per cápita de $4,000 para soltar el rescate financiero. No voy a gastar un centavo en subir la producción. Mi solución: deportar forzosamente a los 500 ciudadanos más pobres en trenes de carga. Así, la población cae a la mitad, el indicador estadístico se duplica mágicamente y cobramos el rescate. ¿Ejecutamos la orden?"
+                "El PIB de nuestra república corporativa es de 2 millones de dólares con 1,000 habitantes (Per cápita: $2,000). El FMI nos exige un per cápita de $4,000 para soltar el rescate financiero. No voy a gastar un centavo en subir la producción real. Mi solución: deportar forzosamente a los 500 ciudadanos más pobres en trenes de carga. Así, la población cae a la mitad, el indicador estadístico se duplica mágicamente y cobramos el rescate. ¿Ejecutamos la orden?"
             </div>
             <div class="options" id="crisis-options-box"></div>
         </div>
@@ -256,28 +163,26 @@
             <div class="cert-details">
                 <h3 id="cert-score" style="color: var(--fenician-blue);">Retención de Capitalización: 0%</h3>
                 <h3 id="cert-crisis" style="color: var(--fenician-red);">Destino del Imperio: N/A</h3>
-                
                 <p class="cert-eval" id="cynical-eval">Evaluación Cínica...</p>
             </div>
         </div>
 
-        <button type="button" class="btn-action btn-pdf" style="margin-top: 20px;" onclick="descargarPDF()">📥 Imprimir Acta Oficial (PDF)</button>
-        <button type="button" class="btn-action" style="margin-top: 10px; background: #333;" onclick="location.reload()">Reiniciar Simulación</button>
+        <button type="button" class="btn-action" style="background: #e67e22; border-color: #e67e22; margin-top: 20px;" onclick="descargarPDF()">📥 Imprimir Acta Oficial (PDF)</button>
+        <button type="button" class="btn-action" style="background: #27ae60; border-color: #27ae60; margin-top: 10px;" onclick="enviarWhatsApp()">📱 Reportar al Director (WhatsApp)</button>
+        <button type="button" class="btn-action" style="background: #333; border-color: #333; margin-top: 10px;" onclick="location.reload()">Reiniciar Simulación</button>
     </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <script>
-    // BASE DE DATOS DE 20 PREGUNTAS (100% enfocadas en Macroeconomía y Administración, con Korda manipulador)
     var dbEconomia = [
-        // PIB PRODUCCIÓN (1-2)
         {
             q: "<strong>[Korda]:</strong> 'Para inflar nuestras acciones, presentaré el PIB por el <strong>Método de Producción</strong>. Tenemos 4,000 barriles a $100 y 5,000 chips a $40. Pero le sumaré a la fórmula $200,000 de 'asesorías fantasma' que le facturé a mi propia filial. Reportaremos un PIB de $800,000, un cebo perfecto para inversores novatos.'",
             opts: [
                 { text: "Señor Korda, es verdad que el cálculo matemático de $800,000 es exacto y legal bajo las normas de la contabilidad creativa internacional.", correct: false },
-                { text: "Señor Korda, es falso, las asesorías intangibles y autopagadas no entran en la producción de bienes finales tangibles. El PIB real es de $600,000 y sumarlas nos costará una auditoría por fraude federal.", correct: true },
-                { text: "Señor Korda, es cierto, pero debe recordar que los chips tecnológicos tienen un multiplicador del 10% adicional por ley de innovación.", correct: false },
+                { text: "Señor Korda, es falso, las asesorías intangibles y autopagadas no entran en la producción de bienes finales tangibles. El PIB real es de $600,000 y sumarlas nos costará una auditoría.", correct: true },
+                { text: "Señor Korda, es cierto, pero debe recordar que los chips tecnológicos tienen un multiplicador del 10% adicional por ley.", correct: false },
                 { text: "Señor Korda, es incorrecto, al sumar esas tres variables el PIB resultante se dispara a $1.2 millones de dólares.", correct: false }
             ],
             feedback: "El método de producción (Q x P) solo contabiliza bienes y servicios finales reales. 400k (barriles) + 200k (chips) = 600k. Korda intentó colar facturas falsas."
@@ -286,210 +191,200 @@
             q: "<strong>[Korda]:</strong> 'El fisco nos asfixia. Producimos 10 yates de lujo ($50k c/u) y 20 autos sedán ($20k c/u). Voy a omitir los yates del <strong>Método de Producción</strong> y declararé un PIB de solo $400,000. Total, nadie va a extrañar 10 yates perdidos en altamar.'",
             opts: [
                 { text: "Señor Korda, es falso que esto sea un simple ajuste contable; el cálculo real es de $900,000 dólares. Omitir los yates es evasión fiscal directa y confiscarán nuestros astilleros.", correct: true },
-                { text: "Señor Korda, es verdad que declarar $400,000 nos ahorrará millones en impuestos porque los yates se consideran bienes en tránsito libre.", correct: false },
-                { text: "Señor Korda, es cierto, siempre y cuando registre los yates como 'donaciones en especie' a la armada nacional.", correct: false },
+                { text: "Señor Korda, es verdad que declarar $400,000 nos ahorrará millones en impuestos porque los yates son bienes en tránsito.", correct: false },
+                { text: "Señor Korda, es cierto, siempre y cuando registre los yates como donaciones a la armada nacional.", correct: false },
                 { text: "Señor Korda, es incorrecto, porque al omitir los yates el PIB resultante queda en $200,000 dólares según la fórmula.", correct: false }
             ],
             feedback: "(10 * 50k) + (20 * 20k) = 500k + 400k = $900,000. Ocultar producción final para reducir la base gravable es un delito corporativo que destruye la empresa."
         },
-        // PIB RENTA (3-4)
         {
-            q: "<strong>[Korda]:</strong> 'El <strong>Método de la Renta</strong> nos obliga a sumar Salarios ($600k), Intereses de deuda ($200k), Rentas locales ($100k) y mis Jugosas Ganancias ($400k). Pero como ya transferí mis $400k a un paraíso fiscal en las Caimán, solo declararemos un PIB de $900,000. Brillante y limpio.'",
+            q: "<strong>[Korda]:</strong> 'El <strong>Método de la Renta</strong> nos obliga a sumar Salarios ($600k), Intereses de deuda ($200k), Rentas locales ($100k) y mis Jugosas Ganancias ($400k). Pero como ya transferí mis $400k a las Islas Caimán, declararemos un PIB de solo $900,000.'",
             opts: [
-                { text: "Señor Korda, es verdad, el dinero en paraísos fiscales desaparece legalmente de la base contable del Producto Interno Bruto del país de origen.", correct: false },
+                { text: "Señor Korda, es verdad, el dinero en paraísos fiscales desaparece legalmente de la base contable del PIB del país de origen.", correct: false },
                 { text: "Señor Korda, es falso, la fórmula del Método de la Renta exige sumar la remuneración bruta antes de transferencias. El PIB real generado en nuestro territorio es de $1.3 millones.", correct: true },
                 { text: "Señor Korda, es cierto, $900,000 es la cifra correcta avalada por las normas de evasión corporativa del Banco Mundial.", correct: false },
                 { text: "Señor Korda, es incorrecto, el cálculo con o sin sus utilidades nos da un PIB superior a los $2 millones.", correct: false }
             ],
-            feedback: "El Método de la Renta suma TODAS las remuneraciones de los factores productivos generadas internamente: 600k + 200k + 100k + 400k = $1,300,000."
+            feedback: "El Método de la Renta suma TODAS las remuneraciones generadas internamente: 600k + 200k + 100k + 400k = $1,300,000."
         },
         {
-            q: "<strong>[Korda]:</strong> 'Sumaremos Salarios brutos por $800k para el PIB por <strong>Rentabilidad</strong>. Pero, en secreto, exigí a mis empleados 'donar' $200k a mi fundación personal bajo amenaza de despido. También tenemos Intereses ($300k) y mis Ganancias oficiales ($500k). Como los salarios reales que les dejé en el bolsillo son $600k, reportaré un PIB de 1.4 millones.'",
+            q: "<strong>[Korda]:</strong> 'Sumaremos Salarios brutos por $800k para el PIB por <strong>Rentabilidad</strong>. Pero, en secreto, exigí a mis empleados 'donar' $200k a mi fundación personal. También tenemos Intereses ($300k) y mis Ganancias oficiales ($500k). Reportaré un PIB de 1.4 millones, descontando lo que les quité.'",
             opts: [
-                { text: "Señor Korda, es falso, el cálculo debe hacerse sobre los salarios brutos originales ($800k) antes de sus extorsiones corporativas. El PIB por método de renta real asciende a $1.6 millones.", correct: true },
+                { text: "Señor Korda, es falso, el cálculo debe hacerse sobre los salarios brutos originales ($800k) antes de sus extorsiones corporativas. El PIB real asciende a $1.6 millones.", correct: true },
                 { text: "Señor Korda, es verdad, ya que los $200k extorsionados se declaran como gasto social y reducen matemáticamente la fórmula.", correct: false },
                 { text: "Señor Korda, es cierto, la cifra de 1.4 millones es exacta porque las donaciones forzadas pagan un doble impuesto.", correct: false },
                 { text: "Señor Korda, es incorrecto, la fórmula exige restar las ganancias corporativas de los salarios, dando un PIB de apenas $1 millón.", correct: false }
             ],
-            feedback: "Cálculo real: Salarios Brutos (800k) + Intereses (300k) + Ganancias (500k) = 1.6 Millones. Korda intentó descontar su extorsión de la contabilidad macroeconómica."
+            feedback: "Cálculo real: Salarios Brutos (800k) + Intereses (300k) + Ganancias (500k) = 1.6 Millones. Korda intentó descontar su extorsión."
         },
-        // PIB GASTO (5-6)
         {
-            q: "<strong>[Korda]:</strong> 'Aplicaremos el <strong>Método del Gasto</strong>. Consumo: $500k. Inversión: $300k. Gasto Público: $400k. Exportamos $200k. Sin embargo, importé $600k en 'arte contemporáneo' para lavar dinero. Mi plan es sumar absolutamente todo en la fórmula para lucir un PIB colosal de $2,000,000.'",
+            q: "<strong>[Korda]:</strong> 'Aplicaremos el <strong>Método del Gasto</strong>. Consumo: $500k. Inversión: $300k. Gasto Público: $400k. Exportamos $200k. Sin embargo, importé $600k en 'arte' para lavar dinero. Sumaré absolutamente todo en la fórmula para lucir un PIB colosal de $2,000,000.'",
             opts: [
                 { text: "Señor Korda, es verdad que la fórmula estándar implica sumar absolutamente todos los flujos de dinero sin excepción.", correct: false },
-                { text: "Señor Korda, es cierto, siempre que el arte importado pague el arancel ad valorem de la aduana.", correct: false },
+                { text: "Señor Korda, es cierto, siempre que el arte importado pague el arancel de la aduana.", correct: false },
                 { text: "Señor Korda, es falso, la fórmula del gasto exige matemáticamente restar el valor de las importaciones. (500+300+400+200) - 600 nos da un PIB real de apenas $800,000 dólares.", correct: true },
                 { text: "Señor Korda, es incorrecto, la fórmula nos da un PIB de 1.4 millones porque el Gasto Público no se toma en cuenta.", correct: false }
             ],
-            feedback: "PIB = C + I + G + X - M. Korda quería sumar las importaciones (lavado de dinero) para inflar su tamaño, pero la M siempre se resta."
+            feedback: "PIB = C + I + G + X - M. Korda quería sumar las importaciones (M) para inflar su tamaño, pero siempre se restan."
         },
         {
-            q: "<strong>[Korda]:</strong> 'Cálculo del <strong>Gasto</strong> de mi enclave: Consumo $600k, Inversión en fábricas $400k. El Gasto del Gobierno local es de $500k, pero como odio al alcalde y no le pago impuestos, me niego a contarlo en mis reportes. Exportaciones e importaciones están muertas. Concluyo que nuestro PIB es de 1 millón cerrado.'",
+            q: "<strong>[Korda]:</strong> 'Cálculo del <strong>Gasto</strong>: Consumo $600k, Inversión $400k. El Gasto del Gobierno es de $500k, pero como odio al alcalde y no le pago impuestos, me niego a contarlo en mis reportes. Exportaciones e importaciones están muertas. Concluyo que nuestro PIB es de 1 millón cerrado.'",
             opts: [
                 { text: "Señor Korda, es falso, sus problemas personales no alteran las reglas macroeconómicas. El Gasto Público (G) debe incluirse obligatoriamente, lo que arroja un PIB de $1.5 millones.", correct: true },
                 { text: "Señor Korda, es verdad, si no pagamos impuestos, el gasto público pierde efecto multiplicador en la fórmula.", correct: false },
                 { text: "Señor Korda, es cierto, un millón cerrado es lo que aprueba la Cámara de Comercio para paraísos fiscales.", correct: false },
-                { text: "Señor Korda, es incorrecto, la falta de exportaciones e importaciones anula por completo el cálculo del PIB por el método del gasto.", correct: false }
+                { text: "Señor Korda, es incorrecto, la falta de exportaciones e importaciones anula por completo el cálculo del PIB.", correct: false }
             ],
-            feedback: "C + I + G = 600k + 400k + 500k = 1.5M. Korda no puede borrar al gobierno de la fórmula solo por capricho ideológico."
+            feedback: "C + I + G = 600k + 400k + 500k = 1.5M. Korda no puede borrar al gobierno de la fórmula solo por capricho."
         },
-        // VALOR AGREGADO (7-8)
         {
-            q: "<strong>[Korda]:</strong> 'Cadena de cobalto: La mina extrae el mineral bruto por $200k. La refinería me lo procesa y vende en $500k. Mi planta ensambla las baterías y factura $900k al consumidor final. Para el reporte de <strong>Valor Agregado Industrial</strong> (excluyendo la minería primaria), sumaré las dos últimas facturas y diré que aportamos $1.4 millones.'",
+            q: "<strong>[Korda]:</strong> 'Cadena de cobalto: La mina extrae el mineral por $200k. La refinería lo procesa y vende en $500k. Mi planta ensambla las baterías y factura $900k. Para el reporte de <strong>Valor Agregado Industrial</strong> (excluyendo minería), sumaré las dos últimas facturas y diré que aportamos $1.4 millones.'",
             opts: [
-                { text: "Señor Korda, es verdad, sumar las facturas de venta bruta ($500k + $900k) es la forma oficial de inflar el ego industrial.", correct: false },
+                { text: "Señor Korda, es verdad, sumar las facturas de venta bruta es la forma oficial de inflar el ego industrial.", correct: false },
                 { text: "Señor Korda, es falso, para evitar la doble contabilidad solo se suma el valor añadido en cada fase: Refinería ($300k) + Planta ($400k). El aporte real industrial es de $700,000.", correct: true },
                 { text: "Señor Korda, es cierto, siempre y cuando la mina inicial sea propiedad del Estado.", correct: false },
                 { text: "Señor Korda, es incorrecto, el valor agregado exige restar los impuestos federales, dejando nuestro aporte en medio millón.", correct: false }
             ],
-            feedback: "El Valor Agregado es la diferencia entre el precio de venta y el costo intermedio. Refinería (500-200=300) + Ensambladora (900-500=400). Total industrial = 700k."
+            feedback: "El Valor Agregado es la diferencia entre el precio de venta y el costo. Refinería (500-200) + Ensambladora (900-500) = 700k."
         },
         {
-            q: "<strong>[Korda]:</strong> 'Maderera Korda. Explotamos el bosque por $50k. El aserradero la vende en $150k. La fábrica de muebles la vende al público en $400k. Le exigiré al gobierno un subsidio argumentando que mi cadena de suministro generó un <strong>Valor Agregado Total</strong> de $600,000 sumando todas las etapas.'",
+            q: "<strong>[Korda]:</strong> 'Maderera Korda. Explotamos el bosque por $50k. El aserradero la vende en $150k. La fábrica la vende al público en $400k. Le exigiré al gobierno un subsidio argumentando que mi cadena generó un <strong>Valor Agregado Total</strong> de $600,000 sumando todas las etapas.'",
             opts: [
-                { text: "Señor Korda, es falso, sumar las tres facturas brutas ($50k + $150k + $400k) comete un gravísimo error de doble contabilización. El Valor Agregado total de la economía es exactamente igual al precio de venta final: $400,000.", correct: true },
-                { text: "Señor Korda, es verdad, la suma de los tres rubros demuestra el impacto económico colosal de la maderera Korda.", correct: false },
-                { text: "Señor Korda, es cierto, y con ese argumento el subsidio industrial está garantizado por la Secretaría de Economía.", correct: false },
+                { text: "Señor Korda, es falso, sumar las tres facturas brutas comete un gravísimo error de doble contabilización. El Valor Agregado total de la economía es exactamente igual al precio de venta final: $400,000.", correct: true },
+                { text: "Señor Korda, es verdad, la suma de los tres rubros demuestra el impacto económico colosal de la empresa.", correct: false },
+                { text: "Señor Korda, es cierto, y con ese argumento el subsidio industrial está garantizado por la Secretaría.", correct: false },
                 { text: "Señor Korda, es incorrecto, el valor agregado total se calcula restando el bosque inicial de la venta final, dando $350,000.", correct: false }
             ],
-            feedback: "El Valor Agregado Total de una economía es igual a la suma del valor añadido de cada etapa (50 + 100 + 250 = 400k), lo cual siempre equivale al precio del bien final."
+            feedback: "El Valor Agregado Total es la suma del valor añadido de cada etapa (50 + 100 + 250 = 400k), lo cual siempre equivale al precio del bien final."
         },
-        // DEFLACTOR (9-10)
         {
-            q: "<strong>[Korda]:</strong> 'Debido a la hiperinflación, nuestro PIB Nominal llegó a $2,000,000. Sin embargo, nuestro PIB Real a precios del año base es de solo $1,000,000. Ordenaré publicar que el <strong>Deflactor del PIB</strong> es de 0.50 para que la prensa y los obreros crean que los precios han bajado a la mitad.'",
+            q: "<strong>[Korda]:</strong> 'Debido a mis tácticas, nuestro PIB Nominal llegó a $2,000,000. Pero nuestro PIB Real a precios del año base es de solo $1,000,000. Publicaré que el <strong>Deflactor del PIB</strong> es de 0.50 para que la prensa crea que los precios han bajado a la mitad.'",
             opts: [
-                { text: "Señor Korda, es verdad, dividir Real entre Nominal nos da 0.50, lo cual es una táctica perfecta de relaciones públicas.", correct: false },
-                { text: "Señor Korda, es cierto, el Deflactor a 0.50 demuestra que nuestra administración redujo la pobreza extrema.", correct: false },
+                { text: "Señor Korda, es verdad, dividir Real entre Nominal nos da 0.50, lo cual es una táctica perfecta de PR.", correct: false },
+                { text: "Señor Korda, es cierto, el Deflactor a 0.50 demuestra que nuestra administración redujo la pobreza.", correct: false },
                 { text: "Señor Korda, es falso, la fórmula del Deflactor (Nominal / Real) nos arroja un índice de 2.00. Mentirle a los mercados con un falso 0.50 provocará que la bolsa nos destruya mañana.", correct: true },
-                { text: "Señor Korda, es incorrecto, el Deflactor se calcula restando 1 millón, arrojando un índice de 100 absoluto.", correct: false }
+                { text: "Señor Korda, es incorrecto, el Deflactor se calcula restando 1 millón, arrojando un índice de 100.", correct: false }
             ],
-            feedback: "Nominal / Real = 2,000,000 / 1,000,000 = 2.00. Korda intentó invertir la fórmula (Real/Nominal) para fingir una deflación inexistente."
+            feedback: "Nominal / Real = 2,000,000 / 1,000,000 = 2.00. Korda intentó invertir la fórmula para fingir una deflación inexistente."
         },
         {
-            q: "<strong>[Korda]:</strong> 'Subí los precios en secreto. Nuestro PIB Nominal creció mágicamente a $1,500,000, pero el PIB Real de producción es de $1,200,000. Le diré a los sindicatos que el <strong>Deflactor</strong> es exactamente de 1.00 para no tener que subirles el sueldo ni un centavo.'",
+            q: "<strong>[Korda]:</strong> 'Subí los precios en secreto. Nuestro PIB Nominal creció a $1,500,000, pero el PIB Real de producción es de $1,200,000. Le diré a los sindicatos que el <strong>Deflactor</strong> es exactamente de 1.00 para no tener que subirles el sueldo.'",
             opts: [
                 { text: "Señor Korda, es falso; al dividir 1.5M entre 1.2M, el Deflactor real es de 1.25. Ocultarles este aumento de precios a los obreros detonará una huelga masiva que detendrá la producción.", correct: true },
-                { text: "Señor Korda, es verdad, reportar 1.00 es legal mientras usted mantenga los contratos sindicales congelados.", correct: false },
-                { text: "Señor Korda, es cierto, los sindicatos no tienen capacidad para auditar el Deflactor del Producto Interno Bruto.", correct: false },
-                { text: "Señor Korda, es incorrecto, el deflactor resultante es de 0.80, por lo que incluso deberíamos bajarles el sueldo.", correct: false }
+                { text: "Señor Korda, es verdad, reportar 1.00 es legal mientras usted mantenga los contratos congelados.", correct: false },
+                { text: "Señor Korda, es cierto, los sindicatos no tienen capacidad para auditar el Deflactor.", correct: false },
+                { text: "Señor Korda, es incorrecto, el deflactor resultante es de 0.80, por lo que deberíamos bajarles el sueldo.", correct: false }
             ],
-            feedback: "1,500,000 / 1,200,000 = 1.25. Korda sabe que hay un 25% de inflación encubierta pero quiere robarse el poder adquisitivo de sus empleados."
+            feedback: "1,500,000 / 1,200,000 = 1.25. Korda sabe que hay inflación pero quiere robarse el poder adquisitivo de sus empleados."
         },
-        // INFLACIÓN VÍA DEFLACTOR BASE 1 (11-12)
         {
-            q: "<strong>[Korda]:</strong> 'El Banco Central fijó nuestro año base en 1. Nuestro Deflactor actual es de 1.45. En mi reporte de ganancias diré que nuestra <strong>Tasa de Inflación</strong> fue de apenas un microscópico 1.45% para que los inversores internacionales no huyan despavoridos.'",
+            q: "<strong>[Korda]:</strong> 'El Banco Central fijó nuestro año base en 1. Nuestro Deflactor actual es de 1.45. En mi reporte diré que nuestra <strong>Tasa de Inflación</strong> fue de apenas un microscópico 1.45% para que los inversores no huyan.'",
             opts: [
                 { text: "Señor Korda, es verdad, el Deflactor en Base 1 se lee literalmente como porcentaje directo en la contabilidad.", correct: false },
-                { text: "Señor Korda, es cierto, el 1.45% es una cifra perfectamente razonable para atraer a la inversión extranjera directa.", correct: false },
-                { text: "Señor Korda, es falso, la matemática dictamina ((1.45 - 1) / 1) que el índice refleja en realidad una brutal inflación acumulada del 45%. Los inversores no son estúpidos, revisarán la fórmula.", correct: true },
+                { text: "Señor Korda, es cierto, el 1.45% es una cifra perfectamente razonable para atraer a la inversión.", correct: false },
+                { text: "Señor Korda, es falso, la matemática dictamina ((1.45 - 1)/1) que el índice refleja en realidad una brutal inflación acumulada del 45%. Los inversores revisarán la fórmula.", correct: true },
                 { text: "Señor Korda, es incorrecto, un Deflactor de 1.45 significa que la economía entró en deflación del 45%.", correct: false }
             ],
-            feedback: "Korda intenta confundir un índice (1.45) con un porcentaje (1.45%). La variación desde 1 es 0.45, equivalente al 45% de inflación."
+            feedback: "Korda intenta confundir un índice (1.45) con un porcentaje (1.45%). La variación desde 1 es 0.45 = 45% de inflación."
         },
         {
-            q: "<strong>[Korda]:</strong> 'Este año el Deflactor en base 1 pasó a 1.08. Voy a decirle al consejo de administración en Nueva York que la <strong>Inflación local</strong> fue del 80% para justificar el despido masivo de nuestros obreros por una 'supuesta' crisis nacional.'",
+            q: "<strong>[Korda]:</strong> 'Este año el Deflactor en base 1 pasó a 1.08. Voy a decirle al consejo de administración en Nueva York que la <strong>Inflación local</strong> fue del 80% para justificar el despido masivo de nuestros obreros.'",
             opts: [
-                { text: "Señor Korda, es falso, la variación del índice de 1 a 1.08 equivale a una inflación real de apenas un 8%. Si reporta un 80% al consejo para justificar despidos, lo arrestarán por fraude corporativo.", correct: true },
+                { text: "Señor Korda, es falso, la variación del índice de 1 a 1.08 equivale a una inflación real de apenas un 8%. Si reporta un 80% para justificar despidos, lo arrestarán por fraude.", correct: true },
                 { text: "Señor Korda, es verdad, 1.08 multiplicado por 100 siempre da el 80% exacto en la teoría macroeconómica.", correct: false },
-                { text: "Señor Korda, es cierto, reportar el 80% es la táctica avalada por recursos humanos para reestructuras empresariales.", correct: false },
+                { text: "Señor Korda, es cierto, reportar el 80% es la táctica avalada por recursos humanos para reestructuras.", correct: false },
                 { text: "Señor Korda, es incorrecto, el deflactor de 1.08 indica que los precios subieron un 108% este año.", correct: false }
             ],
             feedback: "((1.08 - 1) / 1) = 0.08 = 8%. Korda miente inflando el porcentaje para tener un pretexto despiadado de despido."
         },
-        // IPC (13-14)
         {
-            q: "<strong>[Korda]:</strong> 'Nuestra canasta de insumos costaba $2,000 en el año base. Hoy, por la guerra, cuesta $3,000. Ordené a los contadores que registren un <strong>Índice de Precios al Consumidor (IPC)</strong> de 0.66 en base 1 para engañar al fisco y pagar menos impuestos.'",
+            q: "<strong>[Korda]:</strong> 'Nuestra canasta de insumos costaba $2,000 en el año base. Hoy cuesta $3,000. Ordené a los contadores que registren un <strong>Índice de Precios al Consumidor (IPC)</strong> de 0.66 en base 1 para engañar al fisco.'",
             opts: [
                 { text: "Señor Korda, es verdad que 0.66 es el resultado de dividir el año base entre el costo actual para favorecer a la empresa.", correct: false },
-                { text: "Señor Korda, es falso, el índice real se obtiene dividiendo el costo actual ($3,000) entre la base ($2,000), lo que da un IPC inocultable de 1.50. El fisco no caerá en su trampa matemática.", correct: true },
-                { text: "Señor Korda, es cierto, reportar 0.66 nos permitirá exigir subsidios por control de precios gubernamentales.", correct: false },
+                { text: "Señor Korda, es falso, el índice real se obtiene dividiendo el costo actual ($3,000) entre la base ($2,000), lo que da un IPC de 1.50. El fisco no caerá en su trampa.", correct: true },
+                { text: "Señor Korda, es cierto, reportar 0.66 nos permitirá exigir subsidios por control de precios.", correct: false },
                 { text: "Señor Korda, es incorrecto, el IPC real debe multiplicar ambos factores, arrojando 6 millones de índice.", correct: false }
             ],
-            feedback: "IPC = Costo Actual / Costo Base. 3000 / 2000 = 1.50. Korda aplicó la división al revés a propósito para maquillar las pérdidas."
+            feedback: "IPC = Costo Actual / Costo Base. 3000 / 2000 = 1.50. Korda aplicó la división al revés a propósito."
         },
         {
-            q: "<strong>[Korda]:</strong> 'Hace un año la canasta operativa costaba $5,000. Hoy logré extorsionar a los proveedores locales y nos cuesta solo $4,000. Sin embargo, le diré a la matriz que mi <strong>IPC en Base 1</strong> es de 1.25 para que crean que sigo gastando lo mismo, y yo me robaré la diferencia.'",
+            q: "<strong>[Korda]:</strong> 'Hace un año la canasta operativa costaba $5,000. Hoy extorsioné a los proveedores y nos cuesta solo $4,000. Le diré a la matriz que mi <strong>IPC en Base 1</strong> es de 1.25 para que crean que gasto más, y yo me robaré la diferencia.'",
             opts: [
-                { text: "Señor Korda, es falso, el cálculo real (4000/5000) da un IPC de 0.80. Si usted reporta 1.25, la auditoría externa de la matriz detectará de inmediato su desfalco de fondos.", correct: true },
+                { text: "Señor Korda, es falso, el cálculo real (4000/5000) da un IPC de 0.80. Si usted reporta 1.25, la auditoría externa detectará de inmediato su desfalco de fondos.", correct: true },
                 { text: "Señor Korda, es verdad, 1.25 es el margen operativo que permite el manual corporativo para bonos no declarados.", correct: false },
                 { text: "Señor Korda, es cierto, siempre y cuando la matriz apruebe el presupuesto inflado a principios de año.", correct: false },
                 { text: "Señor Korda, es incorrecto, el IPC real sería de 0.20 restando los ahorros de la extorsión comercial.", correct: false }
             ],
-            feedback: "4000 / 5000 = 0.80 (Deflación de costos del 20%). Korda afirma que es 1.25 (Inflación del 25%) para robarse el presupuesto asignado."
+            feedback: "4000 / 5000 = 0.80 (Deflación). Korda afirma que es 1.25 (Inflación) para robarse el presupuesto asignado."
         },
-        // PROYECCIONES (15-16)
         {
-            q: "<strong>[Korda]:</strong> 'Nuestros insumos críticos cuestan $5,000 hoy. Mi inteligencia artificial predice una inflación general del 15% para el próximo año. He <strong>presupuestado</strong> exactamente $5,150 dólares para cubrirlo. Con eso bastará, la inflación es un mito para asustar contadores.'",
+            q: "<strong>[Korda]:</strong> 'Nuestros insumos críticos cuestan $5,000 hoy. Mi algoritmo predice una inflación general del 15% para el próximo año. He <strong>presupuestado</strong> exactamente $5,150 dólares para cubrirlo. Con eso bastará, la inflación es un mito.'",
             opts: [
-                { text: "Señor Korda, es verdad, $150 dólares extra cubrirán holgadamente las proyecciones de su inteligencia artificial.", correct: false },
-                { text: "Señor Korda, es cierto, la inflación del 15% rara vez afecta las cadenas de suministro de los monopolios como el nuestro.", correct: false },
+                { text: "Señor Korda, es verdad, $150 dólares extra cubrirán holgadamente las proyecciones.", correct: false },
+                { text: "Señor Korda, es cierto, la inflación del 15% rara vez afecta las cadenas de suministro de los monopolios.", correct: false },
                 { text: "Señor Korda, es falso, al aplicar el 15% a los $5,000, el costo proyectado es de $5,750 dólares. Presupuestar menos nos dejará con un déficit operativo que paralizará las fábricas.", correct: true },
                 { text: "Señor Korda, es incorrecto, la proyección debe restarse, por lo que el presupuesto real debería ser de $4,850.", correct: false }
             ],
-            feedback: "Proyección: 5000 * 1.15 = 5,750. Korda cree que el 15% son $150 fijos. Su soberbia dejará a la empresa sin flujo de caja."
+            feedback: "Proyección: 5000 * 1.15 = 5,750. Korda cree que el 15% son $150 fijos."
         },
         {
-            q: "<strong>[Korda]:</strong> 'El costo operativo anual es de $10,000. Prevemos una espantosa hiperinflación del 20% para diciembre. Le exigiré a la casa matriz un presupuesto de $12,000, afirmando que es el <strong>cálculo matemático exacto</strong> para proteger nuestra cadena productiva.'",
+            q: "<strong>[Korda]:</strong> 'El costo operativo anual es de $10,000. Prevemos una espantosa hiperinflación del 20% para diciembre. Le exigiré a la matriz un presupuesto de $12,000, afirmando que es el <strong>cálculo matemático exacto</strong> para protegernos.'",
             opts: [
-                { text: "Señor Korda, es verdad, 10000 por 1.20 nos da exactamente los $12,000 proyectados; su cálculo matemático es perfecto para asegurar los fondos ante la junta directiva.", correct: true },
-                { text: "Señor Korda, es falso, la hiperinflación del 20% requiere un presupuesto de $14,000 para mitigar el riesgo compuesto.", correct: false },
-                { text: "Señor Korda, es cierto, pero la casa matriz siempre recorta un 10% adicional por políticas de austeridad corporativa.", correct: false },
+                { text: "Señor Korda, es verdad, 10000 por 1.20 nos da exactamente los $12,000 proyectados; su cálculo matemático es perfecto para asegurar los fondos.", correct: true },
+                { text: "Señor Korda, es falso, la hiperinflación del 20% requiere un presupuesto de $14,000 para mitigar el riesgo.", correct: false },
+                { text: "Señor Korda, es cierto, pero la casa matriz siempre recorta un 10% adicional por políticas de austeridad.", correct: false },
                 { text: "Señor Korda, es incorrecto, el presupuesto requerido asciende a $20,000 según las normas del FMI.", correct: false }
             ],
             feedback: "Korda no se equivocó esta vez. 10,000 * 1.20 = 12,000. Matemáticas frías para blindar la filial."
         },
-        // REAL VS NOMINAL (17-18)
         {
-            q: "<strong>[Korda]:</strong> 'La inflación general de este país bananero fue del 30%. Pero mis jets privados corporativos que importé solo subieron de $10M a $11M (un 10% nominal). ¡Maldición, todo está más caro, cancelaré las compras de la flota entera!'",
+            q: "<strong>[Korda]:</strong> 'La inflación general de este país bananero fue del 30%. Pero mis jets privados que importé solo subieron de $10M a $11M (un 10% nominal). ¡Maldición, todo está más caro, cancelaré las compras de la flota entera!'",
             opts: [
                 { text: "Señor Korda, es verdad, el aumento de un millón de dólares destruye la viabilidad financiera de la flotilla.", correct: false },
-                { text: "Señor Korda, es falso que deba cancelar; dado que el aumento nominal del jet (10%) fue muy inferior a la inflación nacional (30%), en términos de <strong>Precio Real</strong> y poder adquisitivo, sus jets se han abaratado frente al resto de la economía.", correct: true },
+                { text: "Señor Korda, es falso que deba cancelar; dado que el aumento nominal del jet (10%) fue inferior a la inflación nacional (30%), en términos de <strong>Precio Real</strong>, sus jets se han abaratado.", correct: true },
                 { text: "Señor Korda, es cierto, la inflación del 30% encarece absolutamente todas las importaciones por igual.", correct: false },
                 { text: "Señor Korda, es incorrecto, los jets subieron un 40% al combinar el valor nominal con la inflación general.", correct: false }
             ],
-            feedback: "Poder Adquisitivo: Si la economía subió 30% pero el jet subió solo 10%, el jet es 'más barato' relativamente que el año pasado."
+            feedback: "Si la economía subió 30% pero el jet subió solo 10%, el jet es 'más barato' en términos reales de poder adquisitivo."
         },
         {
-            q: "<strong>[Korda]:</strong> 'La inflación del gobierno fue apenas de un inofensivo 5%. Pero la licencia de extracción minera que pagamos subió de $100k a $150k (un brutal 50% nominal). Le diré a los inversores que, en términos reales, la licencia nos salió más barata porque la inflación general nos protege.'",
+            q: "<strong>[Korda]:</strong> 'La inflación del gobierno fue apenas de un inofensivo 5%. Pero la licencia minera que pagamos subió de $100k a $150k (un brutal 50% nominal). Le diré a los inversores que, en términos reales, la licencia nos salió más barata.'",
             opts: [
                 { text: "Señor Korda, es verdad, la inflación del 5% amortigua cualquier aumento de precios gubernamentales.", correct: false },
-                { text: "Señor Korda, es falso, al subir la licencia un 50% frente a una inflación de apenas 5%, en términos de <strong>Valor Real</strong> la licencia se encareció brutalmente y los inversores verán la pérdida en nuestro balance.", correct: true },
-                { text: "Señor Korda, es cierto, la táctica discursiva funcionará porque el IPC enmarca las licencias como bienes de capital.", correct: false },
+                { text: "Señor Korda, es falso, al subir la licencia un 50% frente a una inflación de apenas 5%, en términos de <strong>Valor Real</strong> la licencia se encareció brutalmente y los inversores verán la pérdida.", correct: true },
+                { text: "Señor Korda, es cierto, la táctica funcionará porque el IPC enmarca las licencias como bienes de capital.", correct: false },
                 { text: "Señor Korda, es incorrecto, en términos reales la licencia mantuvo exactamente su mismo valor adquisitivo.", correct: false }
             ],
             feedback: "Korda intenta usar la baja inflación para maquillar que el costo de su licencia se disparó 10 veces más que la economía (50% vs 5%)."
         },
-        // PER CAPITA (19-20)
         {
-            q: "<strong>[Korda]:</strong> 'El PIB de nuestra remota isla corporativa es de $100 millones. Tengo 50,000 obreros hacinados en barracones trabajando allí. Para el folleto turístico, redacté que el <strong>PIB per cápita</strong> de nuestros 'habitantes' es de unos envidiables $20,000 dólares anuales.'",
+            q: "<strong>[Korda]:</strong> 'El PIB de nuestra remota isla corporativa es de $100 millones. Tengo 50,000 obreros hacinados en barracones trabajando allí. Para el folleto turístico, redacté que el <strong>PIB per cápita</strong> de nuestros 'habitantes' es de $20,000 dólares anuales.'",
             opts: [
                 { text: "Señor Korda, es verdad, el cálculo de $20,000 es exacto y posicionará a la isla como un paraíso de riqueza.", correct: false },
                 { text: "Señor Korda, es falso, si aplicamos la fórmula dividiendo el PIB ($100M) entre la población (50,000), el PIB per cápita real es de unos miserables $2,000 dólares. El folleto será denunciado por fraude.", correct: true },
                 { text: "Señor Korda, es cierto, pero debemos recordar que los turistas no cuentan como habitantes censados.", correct: false },
                 { text: "Señor Korda, es incorrecto, el PIB per cápita arroja en realidad medio millón de dólares por habitante.", correct: false }
             ],
-            feedback: "100,000,000 / 50,000 = $2,000. Korda infló el número por un 10x para esconder la pobreza de su enclave obrero."
+            feedback: "100,000,000 / 50,000 = $2,000. Korda infló el número por un 10x para esconder la pobreza de su enclave."
         },
         {
-            q: "<strong>[Korda]:</strong> 'Nuestra filial minera produce un PIB de $80 millones. Despediré y exiliaré a todo el pueblo, manteniendo solo a 10,000 empleados hipertecnificados. Esto nos dará un <strong>PIB per cápita</strong> matemático de $8,000 dólares, la cifra exacta que exige la ONU para darnos el fondo de desarrollo sustentable.'",
+            q: "<strong>[Korda]:</strong> 'Nuestra filial produce un PIB de $80 millones. Despediré y exiliaré a todo el pueblo, manteniendo solo a 10,000 empleados hipertecnificados. Esto nos dará un <strong>PIB per cápita</strong> matemático de $8,000 dólares para que la ONU nos dé un fondo de desarrollo.'",
             opts: [
                 { text: "Señor Korda, es verdad, su brutal maniobra de dividir 80 millones entre 10,000 habitantes arroja matemáticamente los $8,000 dólares exactos para saquear los fondos de la ONU.", correct: true },
                 { text: "Señor Korda, es falso, la ONU exige que el PIB per cápita se calcule antes de cualquier despido corporativo.", correct: false },
                 { text: "Señor Korda, es cierto, pero los $8,000 dólares deben ser netos de impuestos federales y retenciones.", correct: false },
                 { text: "Señor Korda, es incorrecto, al despedir gente el PIB per cápita baja automáticamente a cero.", correct: false }
             ],
-            feedback: "80,000,000 / 10,000 = $8,000. Korda aplica matemática perfecta de forma despiadada: reducir el denominador (gente) para maximizar el indicador per cápita."
+            feedback: "80,000,000 / 10,000 = $8,000. Korda aplica matemática perfecta de forma despiadada para maximizar el indicador."
         }
     ];
 
-    // CRISIS FINAL (Decisión cínica macroeconómica)
     var crisisDilemma = {
         opts: [
             { text: "Señor Korda, es verdad, matemáticamente es la forma más rápida, barata y eficiente de alcanzar los $4,000 per cápita exigidos por el FMI y cobrar nuestro rescate.", correct: false },
             { text: "Señor Korda, es falso, deportar a la mitad de la población triplicará el PIB per cápita, no lo duplicará como usted asume en sus proyecciones.", correct: false },
             { text: "Señor Korda, es cierto, pero sugiero mejor ocultar a esos 500 habitantes en las minas subterráneas para no gastar dinero en los trenes de carga.", correct: false },
-            { text: "Señor Korda, es un suicidio corporativo. Alterar artificialmente la demografía (el denominador) violando derechos humanos nos pondrá en la lista negra internacional, el FMI cancelará los fondos y nos expropiarán. Debemos generar crecimiento productivo real.", correct: true }
+            { text: "Señor Korda, es un suicidio corporativo. Alterar artificialmente la demografía violando derechos humanos nos pondrá en la lista negra internacional, el FMI cancelará los fondos y nos expropiarán. Debemos generar crecimiento productivo real.", correct: true }
         ],
         feedback: "La ética en la inteligencia económica dicta que manipular denominadores poblacionales mediante la fuerza bruta para inflar indicadores es económicamente estéril y atrae sanciones corporativas letales."
     };
@@ -497,11 +392,10 @@
     var currentQuestions = [];
     var currentQIndex = 0;
     var scoreValue = 100;
-    var penalization = 5; // 20 preguntas, 5% por error
+    var penalization = 5; 
     var nombreAsesor = "";
     var imperioSalvado = false;
 
-    // Función para mezclar opciones
     function mezclarArray(array) {
         var copia = array.slice();
         for (var i = copia.length - 1; i > 0; i--) {
@@ -663,13 +557,13 @@
         }
         
         if (scoreValue >= 80 && imperioSalvado) {
-            evalText = '"Su capacidad para desmantelar las estafas macroeconómicas de Korda es impresionante. Ha mantenido la legalidad y los balances de nuestros números. Se le otorga un asiento en el Directorio."';
+            evalText = '"Su capacidad para desmantelar las estafas macroeconómicas de Korda es impresionante. Ha mantenido la legalidad de nuestros números. Se le otorga un asiento en el Directorio."';
         } else if (scoreValue >= 60 && imperioSalvado) {
-            evalText = '"Sobrevivimos... a duras penas. Su análisis financiero tiene graves lagunas, perdimos capital por sus descuidos, pero al menos impidió que Korda cometiera crímenes de lesa humanidad. Mantendrá su puesto."';
+            evalText = '"Sobrevivimos... a duras penas. Su análisis financiero tiene graves lagunas, perdimos capital por sus descuidos, pero al menos impidió que Korda cometiera crímenes. Mantendrá su puesto."';
         } else if (scoreValue >= 60 && !imperioSalvado) {
-            evalText = '"Su matemática es decente, pero usted es un sociópata incontrolable. Ceder a las ideas de deportación masiva de Korda nos ha costado el rescate del FMI y condenas internacionales. Ha hundido la corporación."';
+            evalText = '"Su matemática es decente, pero usted es un sociópata incontrolable. Ceder a las ideas de deportación masiva de Korda nos ha costado el rescate del FMI y condenas internacionales."';
         } else {
-            evalText = '"Usted es una desgracia corporativa absoluta. Su ignorancia en el cálculo del PIB, la inflación y los deflactores permitió que Korda destruyera nuestro imperio. El Directorio ha ordenado que toda la deuda federal recaiga legalmente en su nombre."';
+            evalText = '"Usted es una desgracia corporativa absoluta. Su ignorancia en el cálculo del PIB, la inflación y los deflactores permitió que Korda destruyera nuestro imperio. Queda despedido."';
         }
         
         document.getElementById('cynical-eval').innerText = evalText;
@@ -689,6 +583,13 @@
             jsPDF:        { unit: 'in', format: 'letter', orientation: 'landscape' }
         };
         html2pdf().set(opt).from(elemento).save();
+    }
+
+    function enviarWhatsApp() {
+        var statusFMI = imperioSalvado ? "Salvé al imperio del ultimátum del FMI." : "El imperio fue sancionado por el FMI.";
+        var mensaje = "Director, soy " + nombreAsesor + ". He concluido la Auditoría Macroeconómica de Fenicia (Korda). Retuve el " + scoreValue + "% del capital. " + statusFMI;
+        var url = "https://wa.me/522221158614?text=" + encodeURIComponent(mensaje);
+        window.open(url, '_blank');
     }
 </script>
 
